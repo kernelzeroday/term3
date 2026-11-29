@@ -1618,6 +1618,7 @@ pub const Surface = extern struct {
         _ = env.orderedRemove("GDK_DEBUG");
         _ = env.orderedRemove("GDK_DISABLE");
         _ = env.orderedRemove("GSK_RENDERER");
+        if (@import("application.zig").forced_gtk_theme) _ = env.orderedRemove("GTK_THEME");
 
         // Remove some environment variables that are set when Ghostty is launched
         // from a `.desktop` file, by D-Bus activation, or systemd.

@@ -55,6 +55,11 @@ const Overrides = @import("Overrides.zig");
 const log = std.log.scoped(.gtk_ghostty_application);
 
 extern "c" fn setenv(name: ?[*]const u8, value: ?[*]const u8, overwrite: c_int) c_int;
+extern "c" fn getenv(name: [*:0]const u8) ?[*:0]const u8;
+
+/// term3: true when we set GTK_THEME ourselves, so it is not leaked to
+/// child processes. See setGtkEnv.
+pub var forced_gtk_theme: bool = false;
 
 /// Function used to funnel GLib/GObject/GTK log messages into Zig's logging
 /// system rather than just getting dumped directly to stderr.
@@ -3642,6 +3647,16 @@ fn setGtkEnv(config: *const CoreConfig) std.Io.Writer.Error!void {
         const value = writer.buffered();
         log.warn("setting GDK_DISABLE={s}", .{value[0 .. value.len - 1]});
         _ = setenv("GDK_DISABLE", @ptrCast(value[0 .. value.len - 1 :0]), 1);
+    }
+
+    // term3: distro-patched libadwaita (e.g. Ubuntu) honors the system
+    // gtk-theme, and third-party GTK4 themes (Greybird, ...) break our
+    // widgets: parts of the UI never render and the terminal stops taking
+    // input. Pin Adwaita unless the user explicitly set GTK_THEME.
+    if (getenv("GTK_THEME") == null) {
+        log.info("setting GTK_THEME=Adwaita", .{});
+        _ = setenv("GTK_THEME", "Adwaita", 0);
+        forced_gtk_theme = true;
     }
 
     // Sync environ after altering system env
