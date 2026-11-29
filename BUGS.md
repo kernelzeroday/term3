@@ -506,3 +506,27 @@ paste still happens. term3 records what it removed in
 only that (resetting a key to GNOME's default when that's what it adds up to).
 Other clashes (e.g. Super+Left/Right tiling) can still lose the race, but they
 only run GNOME's action and don't take the keyboard.
+
+---
+
+## BUG-011: Unfocused split panes are dimmed by default
+
+- **Discovered:** 2026-11-29
+- **Environment:** All
+- **Severity:** Low / UX preference
+- **Status:** Fixed (unreleased).
+
+### Description
+After splitting a tab into panes, every pane except the focused one is dimmed.
+This comes from Ghostty's `unfocused-split-opacity` default of `0.7`
+(`src/config/Config.zig`), applied in GTK as the `unfocused-split` overlay
+(`src/apprt/gtk/class/application.zig`, `src/apprt/gtk/ui/1.0/surface.blp`).
+Users turn it off by setting `unfocused-split-opacity = 1`.
+
+### Expected Behavior
+Unfocused panes should not be dimmed by default.
+
+### Fix
+`unfocused-split-opacity` now defaults to `1.0` in `src/config/Config.zig`,
+which makes the `unfocused-split` overlay fully transparent.
+`unfocused-split-opacity = 0.7` restores Ghostty's behavior.

@@ -15,6 +15,11 @@ Each release notes the Ghostty version it is built on.
 - **GNOME test tier (`term3/tests/gnome.sh`).** Runs term3 in a headless GNOME
   Shell with real key events, in a fully private session.
 
+### Changed
+- **Unfocused split panes are no longer dimmed (BUG-011).**
+  `unfocused-split-opacity` now defaults to `1`; set it to `0.7` for
+  Ghostty's dimming.
+
 ## 0.1.0
 
 Built on Ghostty 1.4.1-dev (main at f28124c73).
