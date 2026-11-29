@@ -514,7 +514,7 @@ only run GNOME's action and don't take the keyboard.
 - **Discovered:** 2026-11-29
 - **Environment:** All
 - **Severity:** Low / UX preference
-- **Status:** Fixed (unreleased).
+- **Status:** Fixed in 0.1.1.
 
 ### Description
 After splitting a tab into panes, every pane except the focused one is dimmed.

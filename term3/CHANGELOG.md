@@ -3,7 +3,9 @@
 term3 versions follow [semver](https://semver.org); see [RELEASING.md](RELEASING.md).
 Each release notes the Ghostty version it is built on.
 
-## Unreleased
+## 0.1.1
+
+Built on Ghostty 1.4.1-dev (main at f28124c73).
 
 ### Added
 - **Settings > "Defuse Clashing GNOME Shortcuts" (`gtk-defuse-gnome-shortcuts`,
